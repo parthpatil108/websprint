@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="THE THRESHOLD - Register your team for the ultimate survival competition.">
+    <title>Register - THE THRESHOLD</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0A0E1A',
+                        'secondary-dark': '#141B2D',
+                        'surface-dark': '#1E2A3F',
+                        'neon-cyan': '#00E5FF',
+                        'neon-red': '#FF3D71',
+                        'neon-amber': '#FFB800',
+                        'text-primary': '#E8EDF4',
+                        'text-secondary': '#8A96A8',
+                    },
+                    fontFamily: {
+                        'heading': ['Orbitron', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.fade-in-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.5s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s ease-in-out; }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .animate-fade-out { animation: fadeOut 0.3s ease-in-out; }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-up { animation: scaleUp 0.3s ease-out; }
+
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to { transform: scale(2); opacity: 0; }
+        }
+
+        .mobile-menu-overlay a {
+            opacity: 0;
+            animation: slideInFromTop 0.5s ease-out forwards;
+        }
+        .mobile-menu-overlay a:nth-child(1) { animation-delay: 0.1s; }
+        .mobile-menu-overlay a:nth-child(2) { animation-delay: 0.2s; }
+        .mobile-menu-overlay a:nth-child(3) { animation-delay: 0.3s; }
+        .mobile-menu-overlay a:nth-child(4) { animation-delay: 0.4s; }
+        .mobile-menu-overlay a:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-menu-toggle span { transition: all 0.3s ease-in-out; }
+        .mobile-menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+    </style>
+</head>
+<body class="bg-primary-dark text-text-primary font-body antialiased">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-secondary-dark/95 backdrop-blur-md border-b border-surface-dark">
+        <nav id="navbar" class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="nav-container flex items-center justify-between h-20">
+                <div class="logo">
+                    <a href="index.html" class="text-2xl md:text-3xl font-heading font-black text-neon-cyan tracking-wider hover:text-neon-amber transition-colors duration-300">
+                        THE THRESHOLD
+                    </a>
+                </div>
+                <ul class="nav-links hidden md:flex items-center space-x-8">
+                    <li><a href="index.html#home" class="text-text-primary hover:text-neon-cyan transition-colors duration-300 font-medium">Home</a></li>
+                    <li><a href="index.html#about" class="text-text-primary hover:text-neon-cyan transition-colors duration-300 font-medium">About</a></li>
+                    <li><a href="index.html#games" class="text-text-primary hover:text-neon-cyan transition-colors duration-300 font-medium">Challenges</a></li>
+                    <li><a href="index.html#leaderboard" class="text-text-primary hover:text-neon-cyan transition-colors duration-300 font-medium">Leaderboard</a></li>
+                    <li><a href="register.html" class="px-6 py-2 bg-neon-cyan text-primary-dark font-bold rounded-md hover:bg-neon-amber hover:scale-105 transition-all duration-300 shadow-lg shadow-neon-cyan/50">Register</a></li>
+                </ul>
+                <button class="mobile-menu-toggle md:hidden flex flex-col space-y-1.5 p-2" aria-label="Toggle mobile menu">
+                    <span class="block w-6 h-0.5 bg-neon-cyan"></span>
+                    <span class="block w-6 h-0.5 bg-neon-cyan"></span>
+                    <span class="block w-6 h-0.5 bg-neon-cyan"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+
+        <!-- Page Hero Banner -->
+        <div class="relative py-16 md:py-24 bg-gradient-to-br from-primary-dark via-secondary-dark to-surface-dark overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <!-- Back to Home button -->
+                <a href="index.html" class="inline-flex items-center space-x-2 text-neon-cyan hover:text-neon-amber transition-colors duration-300 font-mono text-sm mb-8 group">
+                    <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-amber to-neon-red mb-4 leading-tight">
+                    Join The Competition
+                </h1>
+                <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto">
+                    Register your team and begin your journey to the threshold.
+                </p>
+            </div>
+        </div>
+
+        <!-- Registration Form Section -->
+        <section id="register" class="register-section py-16 md:py-24 bg-primary-dark relative">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="register-content grid lg:grid-cols-3 gap-8">
+
+                    <!-- Registration Form -->
+                    <form id="registration-form" class="registration-form lg:col-span-2 bg-secondary-dark rounded-xl p-6 md:p-8 border border-surface-dark space-y-8">
+
+                        <!-- Team Information -->
+                        <fieldset class="form-section border-2 border-surface-dark rounded-lg p-6">
+                            <legend class="text-xl md:text-2xl font-heading font-bold text-neon-cyan px-4 mb-4">Team Information</legend>
+
+                            <div class="form-group mb-6">
+                                <label for="team-name" class="block text-sm font-bold text-text-primary mb-2">Team Name *</label>
+                                <input
+                                    type="text"
+                                    id="team-name"
+                                    name="teamName"
+                                    required
+                                    placeholder="Enter your team name"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="team-size" class="block text-sm font-bold text-text-primary mb-2">Team Size *</label>
+                                <select id="team-size" name="teamSize" required class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300">
+                                    <option value="">Select team size</option>
+                                    <option value="2">2 Members</option>
+                                    <option value="3">3 Members</option>
+                                    <option value="4">4 Members</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="university" class="block text-sm font-bold text-text-primary mb-2">University/College *</label>
+                                <input
+                                    type="text"
+                                    id="university"
+                                    name="university"
+                                    required
+                                    placeholder="Enter your institution"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+                        </fieldset>
+
+                        <!-- Team Leader Information -->
+                        <fieldset class="form-section border-2 border-surface-dark rounded-lg p-6">
+                            <legend class="text-xl md:text-2xl font-heading font-bold text-neon-cyan px-4 mb-4">Team Leader Information</legend>
+
+                            <div class="form-row grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="form-group">
+                                    <label for="leader-first-name" class="block text-sm font-bold text-text-primary mb-2">First Name *</label>
+                                    <input
+                                        type="text"
+                                        id="leader-first-name"
+                                        name="leaderFirstName"
+                                        required
+                                        placeholder="First name"
+                                        class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="leader-last-name" class="block text-sm font-bold text-text-primary mb-2">Last Name *</label>
+                                    <input
+                                        type="text"
+                                        id="leader-last-name"
+                                        name="leaderLastName"
+                                        required
+                                        placeholder="Last name"
+                                        class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="leader-email" class="block text-sm font-bold text-text-primary mb-2">Email *</label>
+                                <input
+                                    type="email"
+                                    id="leader-email"
+                                    name="leaderEmail"
+                                    required
+                                    placeholder="your.email@university.edu"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="leader-phone" class="block text-sm font-bold text-text-primary mb-2">Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    id="leader-phone"
+                                    name="leaderPhone"
+                                    required
+                                    placeholder="+1 (555) 123-4567"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-id" class="block text-sm font-bold text-text-primary mb-2">Student ID *</label>
+                                <input
+                                    type="text"
+                                    id="student-id"
+                                    name="studentId"
+                                    required
+                                    placeholder="Enter student ID"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+                        </fieldset>
+
+                        <!-- Challenge Preferences -->
+                        <fieldset class="form-section border-2 border-surface-dark rounded-lg p-6">
+                            <legend class="text-xl md:text-2xl font-heading font-bold text-neon-cyan px-4 mb-4">Challenge Preferences</legend>
+
+                            <div class="form-group mb-6">
+                                <label class="block text-sm font-bold text-text-primary mb-3">Select challenges you want to participate in:</label>
+                                <div class="checkbox-group space-y-3">
+                                    <label class="checkbox-label flex items-center space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                        <input type="checkbox" name="challenges" value="cryogenic" class="w-5 h-5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                        <span class="text-text-primary">Cryogenic Escape ❄️</span>
+                                    </label>
+                                    <label class="checkbox-label flex items-center space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                        <input type="checkbox" name="challenges" value="pressure" class="w-5 h-5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                        <span class="text-text-primary">Pressure Drop 🌊</span>
+                                    </label>
+                                    <label class="checkbox-label flex items-center space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                        <input type="checkbox" name="challenges" value="blackout" class="w-5 h-5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                        <span class="text-text-primary">Blackout Protocol 🌑</span>
+                                    </label>
+                                    <label class="checkbox-label flex items-center space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                        <input type="checkbox" name="challenges" value="fracture" class="w-5 h-5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                        <span class="text-text-primary">Fracture Zone ⚡</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="experience-level" class="block text-sm font-bold text-text-primary mb-2">Team Experience Level *</label>
+                                <select id="experience-level" name="experienceLevel" required class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300">
+                                    <option value="">Select experience level</option>
+                                    <option value="beginner">Beginner - First competition</option>
+                                    <option value="intermediate">Intermediate - Some experience</option>
+                                    <option value="advanced">Advanced - Veteran competitor</option>
+                                </select>
+                            </div>
+                        </fieldset>
+
+                        <!-- Additional Information -->
+                        <fieldset class="form-section border-2 border-surface-dark rounded-lg p-6">
+                            <legend class="text-xl md:text-2xl font-heading font-bold text-neon-cyan px-4 mb-4">Additional Information</legend>
+
+                            <div class="form-group mb-6">
+                                <label for="emergency-contact" class="block text-sm font-bold text-text-primary mb-2">Emergency Contact Name *</label>
+                                <input
+                                    type="text"
+                                    id="emergency-contact"
+                                    name="emergencyContact"
+                                    required
+                                    placeholder="Full name"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="emergency-phone" class="block text-sm font-bold text-text-primary mb-2">Emergency Contact Phone *</label>
+                                <input
+                                    type="tel"
+                                    id="emergency-phone"
+                                    name="emergencyPhone"
+                                    required
+                                    placeholder="+1 (555) 123-4567"
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300"
+                                >
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="special-requirements" class="block text-sm font-bold text-text-primary mb-2">Special Requirements or Accommodations</label>
+                                <textarea
+                                    id="special-requirements"
+                                    name="specialRequirements"
+                                    rows="4"
+                                    placeholder="Any dietary restrictions, accessibility needs, or other requirements..."
+                                    class="w-full px-4 py-3 bg-surface-dark text-text-primary rounded-lg border-2 border-surface-dark focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 transition-all duration-300 resize-none"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="checkbox-label flex items-start space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                    <input type="checkbox" name="agreeTerms" required class="w-5 h-5 mt-0.5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                    <span class="text-sm text-text-primary">I agree to the <a href="#terms" class="text-neon-cyan hover:text-neon-amber underline">Terms and Conditions</a> and <a href="#rules" class="text-neon-cyan hover:text-neon-amber underline">Competition Rules</a>. I confirm that I am 18 years or older. *</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label flex items-start space-x-3 cursor-pointer hover:text-neon-cyan transition-colors duration-200">
+                                    <input type="checkbox" name="agreeWaiver" required class="w-5 h-5 mt-0.5 rounded border-2 border-surface-dark bg-surface-dark text-neon-cyan focus:ring-neon-cyan focus:ring-2">
+                                    <span class="text-sm text-text-primary">I acknowledge and accept the <a href="#waiver" class="text-neon-cyan hover:text-neon-amber underline">Liability Waiver</a> *</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Submit Actions -->
+                        <div class="form-actions flex flex-col sm:flex-row gap-4">
+                            <button type="submit" class="btn-submit flex-1 px-8 py-4 bg-neon-cyan text-primary-dark font-bold text-lg rounded-lg hover:bg-neon-amber hover:scale-105 hover:shadow-2xl hover:shadow-neon-cyan/50 transition-all duration-300">
+                                Complete Registration
+                            </button>
+                            <button type="reset" class="btn-reset px-8 py-4 border-2 border-neon-red text-neon-red font-bold text-lg rounded-lg hover:bg-neon-red hover:text-primary-dark transition-all duration-300">
+                                Clear Form
+                            </button>
+                        </div>
+
+                        <!-- Back to Home link inside form area -->
+                        <div class="text-center pt-2">
+                            <a href="index.html" class="inline-flex items-center space-x-2 text-text-secondary hover:text-neon-cyan transition-colors duration-300 text-sm font-mono group">
+                                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                                <span>← Back to Home</span>
+                            </a>
+                        </div>
+
+                    </form>
+
+                    <!-- Registration Info Sidebar -->
+                    <aside class="register-info lg:col-span-1 space-y-6">
+                        <div class="info-card bg-secondary-dark rounded-xl p-6 border-2 border-neon-cyan shadow-lg shadow-neon-cyan/20">
+                            <h3 class="text-xl font-heading font-bold text-neon-cyan mb-4">Registration Details</h3>
+                            <ul class="space-y-3 text-sm text-text-secondary">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-cyan mt-1">▸</span>
+                                    <span><strong class="text-text-primary">Registration Deadline:</strong> March 15, 2026</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-cyan mt-1">▸</span>
+                                    <span><strong class="text-text-primary">Competition Date:</strong> April 5-6, 2026</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-cyan mt-1">▸</span>
+                                    <span><strong class="text-text-primary">Entry Fee:</strong> $50 per team</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-cyan mt-1">▸</span>
+                                    <span><strong class="text-text-primary">Prize Pool:</strong> $10,000</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card bg-secondary-dark rounded-xl p-6 border-2 border-neon-amber shadow-lg shadow-neon-amber/20">
+                            <h3 class="text-xl font-heading font-bold text-neon-amber mb-4">Requirements</h3>
+                            <ul class="space-y-3 text-sm text-text-secondary">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-amber mt-1">▸</span>
+                                    <span>Must be currently enrolled student</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-amber mt-1">▸</span>
+                                    <span>Team size: 2-4 members</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-amber mt-1">▸</span>
+                                    <span>Age requirement: 18+</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-neon-amber mt-1">▸</span>
+                                    <span>Valid student ID required</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card bg-secondary-dark rounded-xl p-6 border-2 border-neon-red shadow-lg shadow-neon-red/20">
+                            <h3 class="text-xl font-heading font-bold text-neon-red mb-4">Need Help?</h3>
+                            <p class="text-sm text-text-secondary mb-3">Contact us at:</p>
+                            <a href="mailto:support@threshold.com" class="text-neon-red hover:text-neon-amber underline text-sm transition-colors duration-300">support@threshold.com</a>
+                        </div>
+
+                        <!-- Back to Home card -->
+                        <div class="info-card bg-secondary-dark rounded-xl p-6 border-2 border-surface-dark hover:border-neon-cyan transition-colors duration-300">
+                            <h3 class="text-lg font-heading font-bold text-text-primary mb-3">Explore the Site</h3>
+                            <a href="index.html" class="flex items-center space-x-2 text-neon-cyan hover:text-neon-amber transition-colors duration-300 font-bold group">
+                                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                                <span>← Back to Home</span>
+                            </a>
+                            <p class="text-xs text-text-secondary mt-2">View challenges, leaderboard, and more.</p>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="site-footer bg-secondary-dark border-t border-surface-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="footer-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <div class="footer-section lg:col-span-2">
+                    <h3 class="text-2xl font-heading font-black text-neon-cyan mb-4">THE THRESHOLD</h3>
+                    <p class="text-text-secondary mb-4 text-sm">Where limits are tested, legends are forged.</p>
+                    <a href="index.html" class="inline-flex items-center space-x-2 text-neon-cyan hover:text-neon-amber transition-colors duration-300 text-sm font-mono">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Back to Home</span>
+                    </a>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="text-lg font-heading font-bold text-neon-cyan mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html#about" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">About</a></li>
+                        <li><a href="index.html#games" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Challenges</a></li>
+                        <li><a href="index.html#leaderboard" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Leaderboard</a></li>
+                        <li><a href="register.html" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Register</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="text-lg font-heading font-bold text-neon-cyan mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#privacy" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="#terms" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Terms of Service</a></li>
+                        <li><a href="#waiver" class="text-text-secondary hover:text-neon-cyan transition-colors duration-300">Liability Waiver</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom text-center space-y-2 pt-8 border-t border-surface-dark">
+                <p class="text-text-secondary text-sm">&copy; 2026 THE THRESHOLD. All rights reserved.</p>
+                <p class="text-text-secondary text-xs">Designed for student competitions. Built with passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
